@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB" data-world="shadow-academy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Beat today's boss | Quizenshi</title>
+<meta name="description" content="One anime boss, seven quiz questions, one go. Everyone gets the same fight today. Play it in your browser.">
+<meta name="theme-color" content="#0e0b1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can you beat today's boss?">
+<meta property="og:description" content="Seven questions, eight seconds each, one go. Everyone gets the same fight.">
+<meta property="og:url" content="https://quizenshi.com/boss/">
+<meta property="og:image" content="https://quizenshi.com/boss/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://quizenshi.com/boss/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="boss.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><img id="bg" alt=""><canvas id="dust"></canvas></div>
+<main id="game" data-screen="start">
+
+  <section id="start">
+    <div class="start-boss"><img id="startBoss" alt=""></div>
+    <div class="start-copy">
+      <h1 id="hook">Can you beat today's boss?</h1>
+      <p id="sub">Seven questions, eight seconds each. Everyone gets the same fight, and you get one go.</p>
+      <noscript><p>This game needs JavaScript. The full game is on the App Store and Google Play.</p></noscript>
+      <fieldset class="heroes">
+        <legend>Pick your fighter</legend>
+        <label><input type="radio" name="hero" value="kael" checked><span class="hero-pic"><img src="img/kael-card.webp" alt=""></span><b>Kael</b></label>
+        <label><input type="radio" name="hero" value="rin"><span class="hero-pic"><img src="img/rin-card.webp" alt=""></span><b>Rin</b></label>
+        <label><input type="radio" name="hero" value="akane"><span class="hero-pic"><img src="img/akane-card.webp" alt=""></span><b>Akane</b></label>
+      </fieldset>
+      <button class="go" id="fight" type="button">Fight</button>
+      <p class="small">For ages 13 and up. Your score stays on this device. <a href="/privacy/">Privacy</a></p>
+    </div>
+  </section>
+
+  <section id="battle" hidden>
+    <div class="stage" id="stage">
+      <img class="boss" id="boss" alt="">
+      <img class="hero" id="hero" alt="">
+      <div class="boss-bar">
+        <p id="bossName"></p>
+        <div class="bar boss-hp" aria-hidden="true"><i id="bossLag"></i><i id="bossHp"></i></div>
+      </div>
+      <button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Sound off">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11" fill="none" stroke="currentColor" stroke-width="2"/><path class="off" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <div class="panel" id="panel">
+      <div class="hero-row">
+        <div><p id="heroName"></p><div class="bar hero-hp" aria-hidden="true"><i id="heroHp"></i></div></div>
+        <div class="combo" id="combo"><span>Special</span><i></i><i></i><i></i></div>
+      </div>
+      <div class="question" id="qbox"><svg id="ring" aria-hidden="true"><path id="ringBack"/><path id="ringLine"/></svg><h2 id="qtext" tabindex="-1"></h2></div>
+      <p class="fact" id="fact" aria-live="polite"></p>
+      <div class="answers" id="answers"></div>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="r-top">
+      <img class="r-hero" id="rHero" alt="">
+      <div class="r-copy">
+        <h1 id="verdict" tabindex="-1"></h1>
+        <p class="r-boss" id="rBoss"></p>
+        <p class="r-score"><b id="rScore">0</b> <span>of 600 damage</span></p>
+        <div class="tiles" id="tiles" role="img"></div>
+        <p class="r-versus" id="versus"></p>
+      </div>
+    </div>
+    <div class="r-actions">
+      <button class="go" id="share" type="button">Challenge a friend</button>
+      <button class="quiet" id="save" type="button">Save my score card</button>
+      <p class="small" id="said" aria-live="polite"></p>
+    </div>
+    <div class="app">
+      <h2>That was one fight</h2>
+      <p>The game has three worlds, 18 battles and a daily boss with fresh questions.</p>
+      <div class="shots"><img src="img/shot-battle.webp" alt="A battle in the Quizenshi app" loading="lazy"><img src="img/shot-heroes.webp" alt="The heroes in the Quizenshi app" loading="lazy"></div>
+      <div class="stores">
+        <a class="store" id="ios" href="https://apps.apple.com/gb/app/quizenshi-anime-quiz-battles/id6845587491">App Store</a>
+        <a class="store" id="play" href="https://play.google.com/store/apps/details?id=com.quizenshi.app&amp;referrer=utm_source%3Dquizenshi.com%26utm_medium%3Dboss%26utm_campaign%3Ddaily_boss">Google Play</a>
+      </div>
+      <p class="small" id="terms">Free to play, with adverts and an optional membership. Out now in the UK.</p>
+      <p class="next">Next boss in <b id="clock"></b></p>
+    </div>
+    <p class="small legal">Quizenshi is made by Loaders Studios Ltd. <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></p>
+  </section>
+
+  <div class="cutin" id="cutin" aria-hidden="true"><div class="cut-band"><img id="cutHero" alt=""></div><p id="cutName"></p></div>
+  <p class="slam" id="slam" aria-hidden="true"></p>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="questions.js"></script>
+<script src="snd/effects.js"></script>
+<script src="boss.js"></script>
+</body>
+</html>
