@@ -80,6 +80,7 @@ a:hover { text-decoration-color: var(--light); }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-size: 1.15rem; letter-spacing: 0.01em; }
 .brand img { width: 40px; height: 40px; clip-path: polygon(var(--cut-s) 0, 100% 0, 100% calc(100% - var(--cut-s)), calc(100% - var(--cut-s)) 100%, 0 100%, 0 var(--cut-s)); }
+.top nav { display: flex; gap: 20px; }
 .top nav a { font-weight: 700; font-size: 0.95rem; }
 
 /* Hero */
@@ -103,6 +104,8 @@ h1 {
 }
 .subtitle { font-family: var(--display); font-size: clamp(1.15rem, 3.2vw, 1.6rem); color: var(--spark); margin: 14px 0 0; line-height: 1.2; transition: color 600ms ease; }
 .lede { max-width: 34em; margin: 20px 0 0; font-size: 1.125rem; }
+.boss-link { margin: 20px 0 0; }
+.boss-link .play-btn { margin: 0; }
 .status { grid-area: status; margin: 0; color: var(--lilac); }
 .status strong { color: var(--moon); }
 .play-btn {
